@@ -1,0 +1,4 @@
+decoder,rfid_50k,gfid_50k_no_guidance,gfid_50k_autoguidance
+before final alignment,7.51,9.07,5.42
+control (real latents only),5.66,,5.10
+final aligned,6.78,11.41,4.89
