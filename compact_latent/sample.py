@@ -1,6 +1,6 @@
 """Generate latents and images with autoguidance.
 
-python -m easylatent.sample --model runs/diffusion/step_0100000.pt --guide runs/diffusion/step_0010000.pt \
+python -m compact_latent.sample --model runs/diffusion/step_0100000.pt --guide runs/diffusion/step_0010000.pt \
     --decoder my_decoder/ --checkpoint runs/decoder/decoder.pt --num 50000 --out samples/
 """
 import argparse

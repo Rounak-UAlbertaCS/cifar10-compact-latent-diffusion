@@ -15,7 +15,7 @@
 
 The decoder must be fully convolutional, because one loss also decodes 4×4 latents.
 
-## Step 1: easier latent
+## Step 1: diffusion-friendly latent
 
 The re-encoder `r` corrects the given latent `z0` using the image `x`:
 

@@ -1,6 +1,6 @@
-"""Step 1: learn an easier latent of the same 4x8x8 size, jointly with an enlarged decoder.
+"""Step 1: learn a diffusion-friendly latent of the same 4x8x8 size, jointly with an enlarged decoder.
 
-python -m easylatent.train_latent --latents given.pt --decoder my_decoder/ --out runs/latent
+python -m compact_latent.train_latent --latents given.pt --decoder my_decoder/ --out runs/latent
 """
 import argparse
 import os

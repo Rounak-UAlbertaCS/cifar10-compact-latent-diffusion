@@ -1,4 +1,4 @@
-# Easy-Latent Diffusion: generating CIFAR-10 images from 256 numbers
+# Compact Latent Diffusion: CIFAR-10 Generation at 12× Compression
 
 **Does better reconstruction give better generation? In this study, no.** A latent space that is *worse* at
 reconstruction but *easier* to model, combined with autoguidance and a matched decoder, brought unconditional CIFAR-10
@@ -6,7 +6,8 @@ FID down from 11.19 to **4.89**. That is lower than the FID of the system's own 
 
 ![Unselected samples from the final model](assets/samples.png)
 
-*Samples from the final model. Each image is decoded from a 4×8×8 latent. No class labels are used.*
+*Samples from the final model. Each 32×32 image is decoded from only 256 numbers (a 4×8×8 latent),
+12 times fewer than its 3,072 pixel values. No class labels are used.*
 
 ## Results at a glance
 
@@ -17,7 +18,7 @@ scores reconstructions. Lower is better.
 |---|---|---|---|
 | Given | given, 9.8 MB | **1.36** | 23.69 |
 | Given | fine-tuned for robustness, 9.8 MB | 4.26 | 11.19 |
-| **Easier latent (this work)** | enlarged and aligned, 14.87 MB | 6.78 | **4.89** |
+| **Diffusion-friendly latent (this work)** | enlarged and aligned, 14.87 MB | 6.78 | **4.89** |
 
 The two "given" rows use an average of several diffusion models. The final row uses one 75M-parameter model.
 
@@ -39,7 +40,7 @@ autoencoder, which anyone can run end to end, is planned and will report its own
 ```mermaid
 flowchart LR
     A[Image + given latent] --> B[Re-encoder<br/>starts as identity]
-    B --> C[Easier latent<br/>4x8x8]
+    B --> C[Diffusion-friendly latent<br/>4x8x8]
     C --> D[75M diffusion model]
     D --> E[Autoguided sampling]
     E --> F[Generated latents]
@@ -70,11 +71,11 @@ All tests, including what failed, are in [docs/EXPERIMENTS.md](docs/EXPERIMENTS.
 ## Repository layout
 
 ```
-easylatent/
+compact_latent/
   autoencoder.py         re-encoder, decoder loading and enlargement
   losses.py              equivariance, noise robustness, feature alignment, discriminator
   unet.py, edm.py        diffusion backbone; EDM loss, Heun sampler, autoguidance
-  train_latent.py        step 1: easier latent
+  train_latent.py        step 1: diffusion-friendly latent
   train_diffusion.py     step 2: diffusion model
   finetune_decoder.py    step 3: decoder alignment
   sample.py, evaluate.py generation; gFID and rFID
@@ -93,16 +94,16 @@ You need your own 4×8×8 latents of the CIFAR-10 training set and a matching de
 pip install -r requirements.txt
 python -m pytest tests                       # no GPU or download needed
 
-python -m easylatent.train_latent     --latents given.pt --decoder my_decoder/ --out runs/latent
-python -m easylatent.train_diffusion  --latents runs/latent/latents.pt --out runs/diffusion
+python -m compact_latent.train_latent     --latents given.pt --decoder my_decoder/ --out runs/latent
+python -m compact_latent.train_diffusion  --latents runs/latent/latents.pt --out runs/diffusion
 
 M="--model runs/diffusion/step_0100000.pt --guide runs/diffusion/step_0010000.pt --weight 1.25"
-python -m easylatent.sample $M --num 40000 --seed 1 --stop-sigma 0.15 --save-latents runs/generated.pt
-python -m easylatent.finetune_decoder --latents runs/latent/latents.pt --generated runs/generated.pt \
+python -m compact_latent.sample $M --num 40000 --seed 1 --stop-sigma 0.15 --save-latents runs/generated.pt
+python -m compact_latent.finetune_decoder --latents runs/latent/latents.pt --generated runs/generated.pt \
        --decoder my_decoder/ --checkpoint runs/latent/decoder.pt --out runs/decoder
 
-python -m easylatent.sample $M --num 50000 --decoder my_decoder/ --checkpoint runs/decoder/decoder.pt --out samples/
-python -m easylatent.evaluate --generated samples/ --latents runs/latent/latents.pt \
+python -m compact_latent.sample $M --num 50000 --decoder my_decoder/ --checkpoint runs/decoder/decoder.pt --out samples/
+python -m compact_latent.evaluate --generated samples/ --latents runs/latent/latents.pt \
        --decoder my_decoder/ --checkpoint runs/decoder/decoder.pt
 ```
 

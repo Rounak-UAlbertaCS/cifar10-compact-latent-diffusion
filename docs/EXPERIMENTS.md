@@ -3,7 +3,7 @@
 All numbers come from the original research runs. FID-50k values are measured against the CIFAR-10 training set. FID-10k
 values are used only for comparing settings and are always higher than FID-50k.
 
-## 1. Easier latents: worse rFID, better gFID
+## 1. Diffusion-friendly latents: worse rFID, better gFID
 
 ![Latent trade-off](../assets/latent_tradeoff.png)
 
@@ -69,7 +69,7 @@ of the image is generated, and FID moves steadily from the rFID to the gFID.
 
 | Idea | Outcome |
 |---|---|
-| Larger 170M model on the easier latent | Overfitted the 50,000 latents; gFID 6.00, against 5.41 for the 75M model with the same decoder |
+| Larger 170M model on the diffusion-friendly latent | Overfitted the 50,000 latents; gFID 6.00, against 5.41 for the 75M model with the same decoder |
 | Distillation to 1 or 4 steps | Clearly worse (best 35.7, FID-10k) |
 | Guidance only at some noise levels | Worse than guiding at every step (34.6 to 36.5, against 32.9) |
 | Training on horizontally flipped latents | Worse; stopped early (about 40, against 32 to 33) |

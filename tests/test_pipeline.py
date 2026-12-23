@@ -2,13 +2,13 @@
 import torch
 import torch.nn as nn
 
-from easylatent.autoencoder import ReEncoder, enlarge_decoder, load_decoder, save_decoder
-from easylatent.edm import Denoiser, autoguided, edm_loss, heun_sample
-from easylatent.finetune_decoder import alignment_step
-from easylatent.losses import FeatureAlignmentLoss, ProjectedDiscriminator, ReconstructionLoss
-from easylatent.sample import generate
-from easylatent.train_diffusion import load_checkpoint, save_checkpoint
-from easylatent.train_latent import training_step
+from compact_latent.autoencoder import ReEncoder, enlarge_decoder, load_decoder, save_decoder
+from compact_latent.edm import Denoiser, autoguided, edm_loss, heun_sample
+from compact_latent.finetune_decoder import alignment_step
+from compact_latent.losses import FeatureAlignmentLoss, ProjectedDiscriminator, ReconstructionLoss
+from compact_latent.sample import generate
+from compact_latent.train_diffusion import load_checkpoint, save_checkpoint
+from compact_latent.train_latent import training_step
 
 DECODER = """
 import torch.nn as nn

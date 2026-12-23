@@ -1,6 +1,6 @@
 """Step 2: train the unconditional diffusion model on the latents.
 
-python -m easylatent.train_diffusion --latents runs/latent/latents.pt --out runs/diffusion
+python -m compact_latent.train_diffusion --latents runs/latent/latents.pt --out runs/diffusion
 
 Snapshots are saved every 10k steps. The 10k snapshot is later used as the autoguidance guide.
 """

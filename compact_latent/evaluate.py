@@ -1,6 +1,6 @@
 """Compute gFID and rFID with the same protocol: 50,000 images against the CIFAR-10 training set.
 
-python -m easylatent.evaluate --generated samples/ --latents runs/latent/latents.pt \
+python -m compact_latent.evaluate --generated samples/ --latents runs/latent/latents.pt \
     --decoder my_decoder/ --checkpoint runs/decoder/decoder.pt
 """
 import argparse

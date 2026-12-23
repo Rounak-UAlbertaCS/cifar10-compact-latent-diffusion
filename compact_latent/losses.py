@@ -1,4 +1,4 @@
-"""Losses for the easier latent and for adversarial decoder alignment."""
+"""Losses for the diffusion-friendly latent and for adversarial decoder alignment."""
 import torch
 import torch.nn as nn
 import torch.nn.functional as F

@@ -4,7 +4,7 @@ The decoder normally only sees latents of real images, but at sampling time it r
 the diffusion model. Here a GAN loss on decoded generated latents closes that gap, while a
 reconstruction loss on real latents keeps the decoder faithful.
 
-python -m easylatent.finetune_decoder --latents runs/latent/latents.pt --generated runs/gen/latents.pt \
+python -m compact_latent.finetune_decoder --latents runs/latent/latents.pt --generated runs/gen/latents.pt \
     --decoder my_decoder/ --checkpoint runs/latent/decoder.pt --out runs/decoder
 """
 import argparse
@@ -39,7 +39,7 @@ def alignment_step(decoder, discriminator, opt_dec, opt_disc, reconstruction, im
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--latents", required=True, help="latents of the training images")
-    p.add_argument("--generated", required=True, help="latents written by easylatent.sample --save-latents")
+    p.add_argument("--generated", required=True, help="latents written by compact_latent.sample --save-latents")
     p.add_argument("--decoder", required=True)
     p.add_argument("--checkpoint", help="decoder.pt from an earlier step")
     p.add_argument("--out", required=True)
