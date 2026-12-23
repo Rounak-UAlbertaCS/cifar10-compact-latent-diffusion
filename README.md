@@ -121,7 +121,6 @@ The original pipeline took about 1.5 days on one RTX A4000 (16 GB).
 **Rounak Mazumder**, M.Sc. Computing Science, University of Alberta. Course project for MM 811.
 
 - The starting latent and decoder were provided by the course supervisor.
-- Claude (Anthropic) was used as an assistant to write and debug code, run experiments and draft documentation.
 
 ## References
 
